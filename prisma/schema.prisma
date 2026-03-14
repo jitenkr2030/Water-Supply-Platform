@@ -1,0 +1,107 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id @default(cuid())
+  mobile      String   @unique
+  name        String
+  address     String
+  area        String
+  role        UserRole @default(CUSTOMER)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  orders      Order[]
+  payments    Payment[]
+}
+
+model Order {
+  id          String      @id @default(cuid())
+  customerId  String
+  canSize     CanSize
+  quantity    Int
+  totalAmount Float
+  status      OrderStatus @default(PENDING)
+  notes       String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  
+  customer    User        @relation(fields: [customerId], references: [id])
+  delivery    Delivery?
+  payments    Payment[]
+}
+
+model Delivery {
+  id          String           @id @default(cuid())
+  orderId     String           @unique
+  deliveryBoy String
+  status      DeliveryStatus   @default(ASSIGNED)
+  deliveredAt DateTime?
+  notes       String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  
+  order       Order            @relation(fields: [orderId], references: [id])
+}
+
+model Payment {
+  id          String       @id @default(cuid())
+  orderId     String
+  customerId  String
+  amount      Float
+  status      PaymentStatus @default(PENDING)
+  paymentMethod String?
+  paidAt      DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  
+  order       Order        @relation(fields: [orderId], references: [id])
+  customer    User         @relation(fields: [customerId], references: [id])
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+  DELIVERY_BOY
+}
+
+enum CanSize {
+  LITERS_20
+  LITERS_50
+}
+
+enum OrderStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  ASSIGNED
+  DELIVERED
+  CANCELLED
+}
+
+enum DeliveryStatus {
+  ASSIGNED
+  IN_PROGRESS
+  DELIVERED
+  FAILED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  OVERDUE
+  CANCELLED
+}
