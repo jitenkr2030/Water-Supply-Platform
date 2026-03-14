@@ -42,6 +42,44 @@ interface Order {
   customer?: User
 }
 
+// Mock data for demonstration
+const mockOrders: Order[] = [
+  {
+    id: '1',
+    customerId: '1',
+    canSize: 'LITERS_20',
+    quantity: 2,
+    totalAmount: 80,
+    status: 'PENDING',
+    createdAt: new Date().toISOString(),
+    customer: {
+      id: '1',
+      name: 'Rahul Sharma',
+      mobile: '9876543210',
+      address: '123 Main Street, Apt 4B',
+      area: 'Downtown',
+      role: 'CUSTOMER'
+    }
+  },
+  {
+    id: '2',
+    customerId: '2',
+    canSize: 'LITERS_50',
+    quantity: 1,
+    totalAmount: 60,
+    status: 'ACCEPTED',
+    createdAt: new Date().toISOString(),
+    customer: {
+      id: '2',
+      name: 'Priya Patel',
+      mobile: '9876543211',
+      address: '456 Oak Avenue',
+      area: 'Uptown',
+      role: 'CUSTOMER'
+    }
+  }
+]
+
 export default function Home() {
   const [currentView, setCurrentView] = useState<'login' | 'register' | 'order' | 'admin' | 'delivery'>('login')
   const [currentUser, setCurrentUser] = useState<User | null>(null)
@@ -53,44 +91,6 @@ export default function Home() {
   const [quantity, setQuantity] = useState(1)
   const [notes, setNotes] = useState('')
   const [notifications, setNotifications] = useState<any[]>([])
-
-  // Mock data for demonstration
-  const mockOrders: Order[] = [
-    {
-      id: '1',
-      customerId: '1',
-      canSize: 'LITERS_20',
-      quantity: 2,
-      totalAmount: 80,
-      status: 'PENDING',
-      createdAt: new Date().toISOString(),
-      customer: {
-        id: '1',
-        name: 'Rahul Sharma',
-        mobile: '9876543210',
-        address: '123 Main Street, Apt 4B',
-        area: 'Downtown',
-        role: 'CUSTOMER'
-      }
-    },
-    {
-      id: '2',
-      customerId: '2',
-      canSize: 'LITERS_50',
-      quantity: 1,
-      totalAmount: 60,
-      status: 'ACCEPTED',
-      createdAt: new Date().toISOString(),
-      customer: {
-        id: '2',
-        name: 'Priya Patel',
-        mobile: '9876543211',
-        address: '456 Oak Avenue',
-        area: 'Uptown',
-        role: 'CUSTOMER'
-      }
-    }
-  ]
 
   // Initialize socket connection
   useEffect(() => {
@@ -123,7 +123,6 @@ export default function Home() {
       })
     }
   }, [currentUser])
-  return null
 
   const handleLogin = () => {
     if (mobile.length === 10) {
@@ -768,6 +767,4 @@ export default function Home() {
     setNotes(order.notes || '')
     alert('Order details loaded! You can now place the order.')
   }
-
-  return null
 }

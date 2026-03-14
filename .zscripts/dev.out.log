@@ -197,3 +197,12 @@ Use 'kill 325' to stop it.
 ✓ Compiled in 316ms
 ✓ Compiled in 281ms
 ✓ Compiled in 108ms
+==========================================
+[2026-03-14 22:39:20] Starting: bun install
+==========================================
+[BUN] Installing dependencies...
+[0.11ms] ".env"
+bun install v1.3.10 (30e609e0)
+error: Failed to link @babel/parser: EEXIST
+
+error: Failed to link semver: EEXIST
